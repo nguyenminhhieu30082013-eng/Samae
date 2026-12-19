@@ -15,6 +15,13 @@ struct ToolsView: View {
 
     var body: some View {
         List {
+            Section {
+                SasukeHeroCard()
+                    .listRowInsets(EdgeInsets(top: 10, leading: 0, bottom: 12, trailing: 0))
+                    .listRowBackground(Color.clear)
+            }
+            .listSectionSeparator(.hidden)
+
             if let update = updates.available {
                 Section {
                     VStack(alignment: .leading, spacing: 8) {
@@ -278,5 +285,65 @@ struct ToolRow: View {
                 .frame(width: 30, height: 30)
                 .background(tint, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
         }
+    }
+}
+
+
+/// SASUKE-inspired identity banner; the existing Samae tools and actions remain intact.
+private struct SasukeHeroCard: View {
+    var body: some View {
+        ZStack(alignment: .leading) {
+            RoundedRectangle(cornerRadius: 24, style: .continuous)
+                .fill(
+                    LinearGradient(
+                        colors: [
+                            Color(red: 0.19, green: 0.035, blue: 0.34),
+                            Color(red: 0.055, green: 0.012, blue: 0.105),
+                            Color(red: 0.025, green: 0.006, blue: 0.05)
+                        ],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+            Circle()
+                .fill(Color.purple.opacity(0.28))
+                .frame(width: 150, height: 150)
+                .blur(radius: 34)
+                .offset(x: 230, y: -34)
+            HStack(spacing: 14) {
+                ZStack {
+                    Circle()
+                        .fill(Color.purple.opacity(0.20))
+                        .frame(width: 58, height: 58)
+                    Image(systemName: "eye.fill")
+                        .font(.system(size: 25, weight: .semibold))
+                        .foregroundStyle(Color(red: 0.82, green: 0.61, blue: 1.0))
+                        .shadow(color: .purple.opacity(0.85), radius: 10)
+                }
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("SASUKE")
+                        .font(.system(size: 24, weight: .black, design: .rounded))
+                        .tracking(2.4)
+                        .foregroundStyle(.white)
+                    Text("SHINOBI TOOLKIT")
+                        .font(.system(size: 10, weight: .bold, design: .rounded))
+                        .tracking(2.1)
+                        .foregroundStyle(Color(red: 0.78, green: 0.62, blue: 0.94))
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "sparkles")
+                    .font(.system(size: 20, weight: .medium))
+                    .foregroundStyle(Color.purple.opacity(0.9))
+            }
+            .padding(.horizontal, 18)
+            .padding(.vertical, 19)
+        }
+        .frame(height: 98)
+        .overlay {
+            RoundedRectangle(cornerRadius: 24, style: .continuous)
+                .stroke(Color.purple.opacity(0.38), lineWidth: 1)
+        }
+        .shadow(color: .purple.opacity(0.22), radius: 16, y: 7)
+        .accessibilityElement(children: .combine)
     }
 }
