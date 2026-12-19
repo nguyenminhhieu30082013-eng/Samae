@@ -27,7 +27,9 @@ struct RootView: View {
                 .tabItem { Label(L("Settings"), systemImage: "gearshape") }
                 .tag(2)
         }
-        .tint(AppThemeStore.theme(for: themeID).accent)
+        .tint(Color(red: 0.72, green: 0.38, blue: 1.00))
+        .toolbarBackground(Color(red: 0.035, green: 0.008, blue: 0.075), for: .tabBar)
+        .toolbarBackground(.visible, for: .tabBar)
         .preferredColorScheme((AppAppearance(rawValue: appearance) ?? .system).colorScheme)
         .task { await model.bootstrap() }
         .task { await updates.checkIfDue() }

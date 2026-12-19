@@ -21,9 +21,9 @@ enum AppThemeStore {
     static let key = "Samae.appTheme"
 
     static let all: [AppTheme] = [
-        AppTheme(id: "default", name: "Default Blue",
-                 accent: Color(red: 0.00, green: 0.48, blue: 1.00),
-                 swatch: [Color(red: 0.00, green: 0.48, blue: 1.00), Color(red: 0.28, green: 0.64, blue: 1.00)]),
+        AppTheme(id: "default", name: "SASUKE Purple",
+                 accent: Color(red: 0.72, green: 0.38, blue: 1.00),
+                 swatch: [Color(red: 0.46, green: 0.12, blue: 0.78), Color(red: 0.78, green: 0.48, blue: 1.00)]),
         AppTheme(id: "glassBlue", name: "Glass Blue",
                  accent: Color(red: 0.42, green: 0.63, blue: 1.00),
                  swatch: [Color(red: 0.42, green: 0.63, blue: 1.00), Color(red: 0.63, green: 0.80, blue: 1.00)]),
@@ -122,7 +122,7 @@ struct ThemeBackground: View {
     var body: some View {
         let t = AppThemeStore.theme(for: themeID)
         ZStack {
-            Color(.systemGroupedBackground)
+            Color(red: 0.018, green: 0.004, blue: 0.035)
             if let photo {
                 Image(uiImage: photo).resizable().scaledToFill()
                 LinearGradient(colors: [.black.opacity(0.28), .black.opacity(0.06)],
@@ -130,13 +130,13 @@ struct ThemeBackground: View {
             } else {
                 // Modern layered backdrop: a soft glow from the top plus a gentle
                 // diagonal tint, tuned to stay readable behind translucent cards.
-                RadialGradient(colors: [t.swatch.first!.opacity(0.40),
-                                        t.swatch.last!.opacity(0.12),
-                                        Color.clear],
-                               center: .top, startRadius: 0, endRadius: 620)
-                LinearGradient(colors: [t.accent.opacity(0.12),
-                                        Color.clear,
-                                        t.swatch.last!.opacity(0.14)],
+                RadialGradient(colors: [t.swatch.first!.opacity(0.58),
+                                        t.swatch.last!.opacity(0.20),
+                                        Color(red: 0.018, green: 0.004, blue: 0.035)],
+                               center: .top, startRadius: 0, endRadius: 700)
+                LinearGradient(colors: [t.accent.opacity(0.18),
+                                        Color(red: 0.018, green: 0.004, blue: 0.035),
+                                        t.swatch.last!.opacity(0.20)],
                                startPoint: .topLeading, endPoint: .bottomTrailing)
             }
         }
