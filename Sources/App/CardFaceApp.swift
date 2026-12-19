@@ -22,7 +22,7 @@ struct SamaeApp: App {
         // Users who've already set their own values keep them (register is
         // only used for keys with no stored value).
         UserDefaults.standard.register(defaults: [
-            AppThemeStore.key: "glassLavender",
+            AppThemeStore.key: "default",
             ThemeStyle.cardOpacityKey: 0.2,
         ])
         StorageMigration.run()
